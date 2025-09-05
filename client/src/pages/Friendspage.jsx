@@ -3,7 +3,7 @@ import { getUserFriends } from "../lib/api"; // your axios call
 import FriendCard from "../components/FriendCard";
 import { Loader2 } from "lucide-react";
 
-const FriendPage = () => {
+const FriendsPage = () => {
   const { data: friends, isLoading, isError } = useQuery({
     queryKey: ["friends"],
     queryFn: getUserFriends,
@@ -45,4 +45,4 @@ const FriendPage = () => {
   );
 };
 
-export default FriendPage;
+export default FriendsPage;
