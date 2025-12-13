@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
 import { useQuery } from "@tanstack/react-query";
-import { getStreamToken, getUserFriends } from "../lib/api"; 
+import { getStreamToken, getUserFriends } from "../lib/api";
 import 'stream-chat-react/dist/css/v2/index.css';
 
 import {
@@ -97,7 +97,7 @@ const ChatPage = () => {
   return (
     <div className="h-[calc(100vh-4rem)] flex">
       {/* Friends Sidebar */}
-      <aside className="w-1/3 border-r border-base-300 bg-base-200 overflow-y-auto flex flex-col">
+      <aside className="hidden lg:flex w-1/3 border-r border-base-300 bg-base-200 overflow-y-auto flex-col h-full">
         <div className="flex items-center justify-between p-4 border-b border-base-300">
           <h2 className="font-bold text-lg">Chats</h2>
           {/* Back to Home Button */}
@@ -113,9 +113,8 @@ const ChatPage = () => {
           {friends.map((friend) => (
             <li
               key={friend._id}
-              className={`flex items-center gap-3 p-3 cursor-pointer hover:bg-base-300 ${
-                targetUserId === friend._id ? "bg-base-300" : ""
-              }`}
+              className={`flex items-center gap-3 p-3 cursor-pointer hover:bg-base-300 ${targetUserId === friend._id ? "bg-base-300" : ""
+                }`}
               onClick={() => navigate(`/chat/${friend._id}`)}
             >
               <div className="avatar">
